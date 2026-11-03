@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
-import { Megaphone, Copy, Check, QrCode, ExternalLink, TrendingUp, Users, Target, Sparkles, Filter } from 'lucide-react';
+import { Megaphone, Copy, Check, QrCode, ExternalLink, TrendingUp, Users, Target, Sparkles, Filter, Link2 } from 'lucide-react';
 import QRCode from 'react-qr-code';
 import { db } from '../firebase';
 import { collection, onSnapshot, query, getDocs } from 'firebase/firestore';
+import CampaignManager from './CampaignManager';
 
 const CANALES = [
   { id: 'instagram_ads', name: 'Instagram Ads (Meta)', icon: '📸', color: '#e1306c' },
@@ -30,6 +31,7 @@ function Marketing() {
   const [customCampaignName, setCustomCampaignName] = useState('');
   const [copied, setCopied] = useState(false);
   const [showQr, setShowQr] = useState(false);
+  const [activeSubTab, setActiveSubTab] = useState('campaigns'); // 'campaigns' | 'links'
 
   // Marketing Stats
   const [channelStats, setChannelStats] = useState({
@@ -105,16 +107,73 @@ function Marketing() {
   };
 
   return (
-    <div style={{ padding: '3rem', flex: 1, overflowY: 'auto', color: 'var(--text-primary)' }}>
-      {/* Header */}
-      <div style={{ marginBottom: '2.5rem' }}>
-        <h1 style={{ fontSize: '2rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <Megaphone color="#f59e0b" size={32} /> Marketing & Publicidad COB
-        </h1>
-        <p style={{ color: 'var(--text-secondary)' }}>
-          Centro de generación de campañas, enlaces con atribución y recepción de anuncios de Meta y Google Ads.
-        </p>
+    <div style={{ padding: '2rem 3rem', flex: 1, overflowY: 'auto', color: 'var(--text-primary)' }}>
+      {/* Sub-tab Navigation */}
+      <div style={{
+        display: 'flex',
+        gap: '0.75rem',
+        marginBottom: '2rem',
+        borderBottom: '1px solid var(--border)',
+        paddingBottom: '0.85rem'
+      }}>
+        <button
+          type="button"
+          onClick={() => setActiveSubTab('campaigns')}
+          style={{
+            padding: '0.6rem 1.25rem',
+            borderRadius: '10px',
+            border: activeSubTab === 'campaigns' ? '1px solid var(--accent, #6366f1)' : '1px solid var(--border)',
+            backgroundColor: activeSubTab === 'campaigns' ? 'rgba(99, 102, 241, 0.15)' : 'var(--bg-secondary)',
+            color: activeSubTab === 'campaigns' ? 'var(--accent, #818cf8)' : 'var(--text-secondary)',
+            fontSize: '0.88rem',
+            fontWeight: 'bold',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            transition: 'all 0.2s'
+          }}
+        >
+          <Megaphone size={16} />
+          <span>Campañas & Difusión Masiva</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveSubTab('links')}
+          style={{
+            padding: '0.6rem 1.25rem',
+            borderRadius: '10px',
+            border: activeSubTab === 'links' ? '1px solid var(--accent, #6366f1)' : '1px solid var(--border)',
+            backgroundColor: activeSubTab === 'links' ? 'rgba(99, 102, 241, 0.15)' : 'var(--bg-secondary)',
+            color: activeSubTab === 'links' ? 'var(--accent, #818cf8)' : 'var(--text-secondary)',
+            fontSize: '0.88rem',
+            fontWeight: 'bold',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            transition: 'all 0.2s'
+          }}
+        >
+          <Link2 size={16} />
+          <span>Enlaces UTM & Atribución de Anuncios</span>
+        </button>
       </div>
+
+      {activeSubTab === 'campaigns' ? (
+        <CampaignManager />
+      ) : (
+        <>
+          {/* Header */}
+          <div style={{ marginBottom: '2.5rem' }}>
+            <h1 style={{ fontSize: '2rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <Megaphone color="#f59e0b" size={32} /> Marketing & Publicidad COB
+            </h1>
+            <p style={{ color: 'var(--text-secondary)' }}>
+              Centro de generación de campañas, enlaces con atribución y recepción de anuncios de Meta y Google Ads.
+            </p>
+          </div>
 
       {/* Metrics Cards */}
       <div className="stats-grid" style={{ marginBottom: '2.5rem' }}>
@@ -375,6 +434,8 @@ function Marketing() {
           </ol>
         </div>
       </div>
+      </>
+      )}
     </div>
   );
 }

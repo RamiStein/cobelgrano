@@ -617,6 +617,14 @@ function App() {
               </button>
 
               <button 
+                onClick={() => { setActiveTab('marketing'); setActiveChat(null); }}
+                title="Campañas & Difusión Comunitaria"
+                style={{ background: 'none', border: 'none', color: activeTab === 'marketing' ? '#6366f1' : 'var(--text-secondary)', cursor: 'pointer' }}
+              >
+                <Megaphone size={26} />
+              </button>
+
+              <button 
                 onClick={() => { setActiveTab('channels'); setActiveChat(null); }}
                 title="Conexión de Teléfono Personal"
                 style={{ 

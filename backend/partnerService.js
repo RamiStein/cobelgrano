@@ -836,7 +836,13 @@ async function sendPartnerMessage(chatId, text) {
     if (!client || !isReady) {
         throw new Error('El cliente de WhatsApp Personal no está conectado todavía');
     }
-    return await client.sendMessage(chatId, text);
+    let target = String(chatId || '').trim();
+    if (!target.includes('@')) {
+        let clean = target.replace(/[^0-9]/g, '');
+        if (clean.length === 10) clean = '549' + clean;
+        target = `${clean}@c.us`;
+    }
+    return await client.sendMessage(target, text);
 }
 
 module.exports = {

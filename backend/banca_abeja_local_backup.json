@@ -1,5 +1,53 @@
 [
   {
+    "date": "17/10/2026",
+    "memberId": "agustina",
+    "memberName": "Agustina",
+    "concept": "Los 100gr",
+    "category": "Gastos Generales",
+    "currency": "ARS",
+    "amount": 4500,
+    "scope": "comunitario",
+    "channel": "whatsapp",
+    "timestamp": 1792245005876
+  },
+  {
+    "date": "17/10/2026",
+    "memberId": "agustina",
+    "memberName": "Agustina",
+    "concept": "Gastos Generales",
+    "category": "Gastos Generales",
+    "currency": "ARS",
+    "amount": 35,
+    "scope": "comunitario",
+    "channel": "whatsapp",
+    "timestamp": 1792244207277
+  },
+  {
+    "date": "17/10/2026",
+    "memberId": "cristian",
+    "memberName": "Cristian",
+    "concept": "Gastos Generales",
+    "category": "Gastos Generales",
+    "currency": "ARS",
+    "amount": 2,
+    "scope": "comunitario",
+    "channel": "whatsapp",
+    "timestamp": 1792236129158
+  },
+  {
+    "date": "13/10/2026",
+    "memberId": "agustina",
+    "memberName": "Agustina",
+    "concept": "+ mio + gonza",
+    "category": "Gastos Generales",
+    "currency": "ARS",
+    "amount": 7,
+    "scope": "individual",
+    "channel": "whatsapp",
+    "timestamp": 1791909312778
+  },
+  {
     "date": "8/10/2026",
     "memberId": "agustina",
     "memberName": "Agustina",

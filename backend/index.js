@@ -8,6 +8,7 @@ const qrcode = require('qrcode-terminal');
 const zernioService = require('./zernioService');
 const partnerService = require('./partnerService');
 const bancaAbejaBotService = require('./bancaAbejaBotService');
+const campaignService = require('./campaignService');
 
 process.on('unhandledRejection', (reason) => {
     console.error('[Process Handled Rejection]', reason?.message || reason);
@@ -264,6 +265,13 @@ async function start() {
         await partnerService.init();
     } catch (e) {
         console.error('[Partner WhatsApp] Error inicializando:', e.message);
+    }
+
+    // Iniciar motor de Campañas Masivas & Difusiones
+    try {
+        campaignService.init();
+    } catch (e) {
+        console.error('[CampaignService] Error inicializando:', e.message);
     }
 
     // Si Zernio está conectado a Meta Cloud API para COB
