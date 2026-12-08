@@ -14,6 +14,7 @@ import WebLeads from './components/WebLeads';
 import Marketing from './components/Marketing';
 import Channels from './components/Channels';
 import SmartOrganizer from './components/SmartOrganizer';
+import PatientAppManager from './components/PatientAppManager';
 import Login from './components/Login';
 import { db, auth } from './firebase';
 import { doc, onSnapshot, collection, query, orderBy, limit, where, addDoc, setDoc, getDoc } from 'firebase/firestore';
@@ -562,6 +563,20 @@ function App() {
               >
                 <Radio size={26} />
               </button>
+
+              <button 
+                onClick={() => { setActiveTab('patient-app'); setActiveChat(null); }}
+                title="App Pacientes · Mi COB (Turnos, Tratamientos & Club COB)"
+                style={{ 
+                  position: 'relative', 
+                  background: 'none', 
+                  border: 'none', 
+                  color: activeTab === 'patient-app' ? 'var(--accent)' : 'var(--text-secondary)', 
+                  cursor: 'pointer' 
+                }}
+              >
+                <Smartphone size={26} />
+              </button>
             </>
           ) : (
             /* Navigation Items: Personal Workspace (Compañera) */
@@ -691,6 +706,8 @@ function App() {
            <WebLeads />
         ) : activeTab === 'channels' ? (
            <Channels />
+        ) : activeTab === 'patient-app' ? (
+           <PatientAppManager />
         ) : activeChat ? (
            <ChatView chat={activeChat} />
         ) : (
